@@ -1,0 +1,40 @@
+{
+  "dataset_id": "public_supply_template_excerpt",
+  "description": "Короткие фрагменты публичного образца договора поставки. Это не подписанный договор и не репрезентативная выборка всех форматов.",
+  "source_title": "Приложение № 2 — договор поставки",
+  "source_url": "https://portal.torgi82.ru/fx/gpms/etpGetFileServlet?fileUUID=dbfileb5m4i5o0000po9r39b4rgc74u8",
+  "source_note": "В тест включены только два коротких фрагмента с удалением адресов и реквизитов; проверяется поиск условий, а не правовая корректность образца.",
+  "document": [
+    "Поставка производится силами и за свой счет Поставщика в течение 3 (трех) рабочих дней с даты подписания Договора.",
+    "При приемке по количеству, качеству и ассортименту"
+  ],
+  "queries": [
+    {
+      "case_id": "public_template_delivery_deadline",
+      "description": "Формулировка срока поставки внутри длинного пункта",
+      "request": "Проверь сроки поставки",
+      "expected_criteria": ["delivery_schedule"],
+      "expected_evidence": {"delivery_schedule": ["F0001"]},
+      "expected_empty": [],
+      "expected_clarification": false
+    },
+    {
+      "case_id": "public_template_delivery_responsibility",
+      "description": "Обязанность организовать поставку и расходы указаны в одной фразе",
+      "request": "Проверь, за чей счет организуется доставка",
+      "expected_criteria": ["delivery_place"],
+      "expected_evidence": {"delivery_place": ["F0001"]},
+      "expected_empty": [],
+      "expected_clarification": false
+    },
+    {
+      "case_id": "public_template_acceptance_dimensions",
+      "description": "Приёмка указана через проверяемые признаки, без заголовка раздела",
+      "request": "Проверь порядок приемки",
+      "expected_criteria": ["acceptance"],
+      "expected_evidence": {"acceptance": ["F0002"]},
+      "expected_empty": [],
+      "expected_clarification": false
+    }
+  ]
+}

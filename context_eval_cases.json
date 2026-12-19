@@ -1,0 +1,240 @@
+[
+  {
+    "case_id": "payment_basic",
+    "description": "Обычная формулировка срока оплаты",
+    "request": "Проверь условия оплаты",
+    "document": [
+      "Оплата производится в течение 10 банковских дней после получения счета.",
+      "Поставщик передает товар по спецификации № 4."
+    ],
+    "expected_criteria": ["payment"],
+    "expected_evidence": {"payment": ["F0001"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "payment_synonyms_and_two_parts",
+    "description": "Аванс и оставшаяся часть оплаты сформулированы разными словами",
+    "request": "Проверь условия оплаты",
+    "document": [
+      "Покупатель перечисляет аванс 30 процентов в течение пяти дней.",
+      "Оставшаяся сумма выплачивается после приемки товара."
+    ],
+    "expected_criteria": ["payment"],
+    "expected_evidence": {"payment": ["F0001", "F0002"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "delivery_cost_is_not_address",
+    "description": "Стоимость доставки не должна подменять адрес назначения",
+    "request": "Проверь адрес доставки",
+    "document": [
+      "Доставка включена в стоимость товара.",
+      "Срок поставки составляет 20 рабочих дней."
+    ],
+    "expected_criteria": ["delivery_place"],
+    "expected_evidence": {},
+    "expected_empty": ["delivery_place"],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "delivery_address_with_cost_decoy",
+    "description": "Адрес найден среди отвлекающего упоминания стоимости доставки",
+    "request": "Проверь адрес доставки",
+    "document": [
+      "Доставка включена в стоимость товара.",
+      "Адрес доставки: г. Казань, ул. Баумана, дом 7."
+    ],
+    "expected_criteria": ["delivery_place"],
+    "expected_evidence": {"delivery_place": ["F0002"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "both_contract_parties",
+    "description": "Роли сторон указаны в двух отдельных фрагментах",
+    "request": "Проверь стороны договора",
+    "document": [
+      "ООО «Вектор», именуемое далее «Поставщик».",
+      "ООО «Сфера», именуемое далее «Покупатель»."
+    ],
+    "expected_criteria": ["parties"],
+    "expected_evidence": {"parties": ["F0001", "F0002"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "both_signature_blocks",
+    "description": "Подписи поставщика и покупателя находятся отдельно",
+    "request": "Проверь подписи сторон",
+    "document": [
+      "Подпись Поставщика: __________ /Иванов И.И./",
+      "Подпись Покупателя: __________ /Петров П.П./"
+    ],
+    "expected_criteria": ["requisites_signatures"],
+    "expected_evidence": {"requisites_signatures": ["F0001", "F0002"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "conflicting_payment_terms",
+    "description": "Оба потенциально противоречащих срока оплаты нужно вернуть",
+    "request": "Проверь сроки оплаты",
+    "document": [
+      "Оплата производится в течение 10 банковских дней после приемки товара.",
+      "Счет оплачивается в течение 30 календарных дней."
+    ],
+    "expected_criteria": ["payment"],
+    "expected_evidence": {"payment": ["F0001", "F0002"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "unknown_request_needs_clarification",
+    "description": "Неизвестный предмет запроса не должен молча менять критерий",
+    "request": "Проверь доверенность",
+    "document": ["Банковские реквизиты сторон указаны в приложении."],
+    "expected_criteria": [],
+    "expected_evidence": {},
+    "expected_empty": [],
+    "expected_clarification": true
+  },
+  {
+    "case_id": "generic_full_review",
+    "description": "Общий запрос выбирает все критерии и возвращает найденные фрагменты",
+    "request": "Проверь договор",
+    "document": [
+      "ООО «Вектор» является Поставщиком, ООО «Сфера» является Покупателем.",
+      "Цена товара составляет 100 000 рублей.",
+      "Оплата производится в течение 10 дней после получения счета.",
+      "Адрес поставки: г. Казань, ул. Ленина, дом 10."
+    ],
+    "expected_criteria": [
+      "parties", "subject", "nomenclature", "quantity", "price", "payment",
+      "delivery_schedule", "delivery_place", "acceptance", "quality_documents",
+      "packaging", "claims", "liability", "term", "requisites_signatures"
+    ],
+    "expected_evidence": {
+      "parties": ["F0001"],
+      "price": ["F0002"],
+      "payment": ["F0003"],
+      "delivery_place": ["F0004"]
+    },
+    "expected_empty": [
+      "subject", "nomenclature", "quantity", "delivery_schedule", "acceptance",
+      "quality_documents", "packaging", "claims", "liability", "term",
+      "requisites_signatures"
+    ],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "multiple_requested_criteria",
+    "description": "Один запрос выбирает цену и реквизиты отдельно",
+    "request": "Проверь цену и реквизиты",
+    "document": [
+      "Стоимость договора составляет 250 000 рублей.",
+      "ИНН 7700000000, расчетный счет 40700000000000000000."
+    ],
+    "expected_criteria": ["price", "requisites_signatures"],
+    "expected_evidence": {"price": ["F0001"], "requisites_signatures": ["F0002"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "requested_delivery_schedule_absent",
+    "description": "Адрес и цена не должны считаться сроком поставки",
+    "request": "Проверь срок поставки",
+    "document": [
+      "Адрес поставки: г. Казань, улица Ленина, дом 10.",
+      "Цена товара составляет 100 000 рублей."
+    ],
+    "expected_criteria": ["delivery_schedule"],
+    "expected_evidence": {},
+    "expected_empty": ["delivery_schedule"],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "acceptance_inflection",
+    "description": "Форма слова с ё и глагольная форма приемки",
+    "request": "Проверь приёмку товара",
+    "document": ["Покупатель принимает товар по накладной."],
+    "expected_criteria": ["acceptance"],
+    "expected_evidence": {"acceptance": ["F0001"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "quality_certificate",
+    "description": "Сертификат найден по синонимичному признаку качества",
+    "request": "Проверь сертификаты и документы о качестве",
+    "document": ["Поставщик передает сертификат соответствия на товар."],
+    "expected_criteria": ["quality_documents"],
+    "expected_evidence": {"quality_documents": ["F0001"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "quantity_in_table_row",
+    "description": "Количество указано табличной строкой без слова количество",
+    "request": "Проверь количество и единицы измерения",
+    "document": ["Бумага А4 | 100 пачек | 500 листов"],
+    "expected_criteria": ["quantity"],
+    "expected_evidence": {"quantity": ["F0001"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "negative_prefix_match",
+    "description": "Похожая подстрока не должна считаться точным термином",
+    "request": "Проверь цену",
+    "document": ["Непоставка товаров включена в заказ."],
+    "expected_criteria": ["price"],
+    "expected_evidence": {},
+    "expected_empty": ["price"],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "specific_criterion_with_fully",
+    "description": "Слово полностью не должно расширять конкретный запрос на все критерии",
+    "request": "Проверь цену полностью",
+    "document": ["Цена товара составляет 100 рублей."],
+    "expected_criteria": ["price"],
+    "expected_evidence": {"price": ["F0001"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "empty_document",
+    "description": "Пустой текст возвращает пустые кандидаты, а не выдуманные фрагменты",
+    "request": "Проверь цену",
+    "document": [],
+    "expected_criteria": ["price"],
+    "expected_evidence": {},
+    "expected_empty": ["price"],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "execution_deadline_under_delivery_heading",
+    "description": "Срок сформулирован как выполнить заказ до даты и связан с условием заголовком раздела",
+    "request": "Проверь срок поставки",
+    "document": [
+      "4. Сроки поставки",
+      "4.1 Выполнить заказ до 25.12.26."
+    ],
+    "expected_criteria": ["delivery_schedule"],
+    "expected_evidence": {"delivery_schedule": ["F0001"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  },
+  {
+    "case_id": "execution_deadline_without_heading",
+    "description": "Срок заказа распознаётся по формулировке действия без заголовка раздела",
+    "request": "Проверь срок заказа",
+    "document": ["Поставщик обязан выполнить заказ до 25.12.26."],
+    "expected_criteria": ["delivery_schedule"],
+    "expected_evidence": {"delivery_schedule": ["F0001"]},
+    "expected_empty": [],
+    "expected_clarification": false
+  }
+]
